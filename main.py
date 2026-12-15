@@ -13,7 +13,7 @@ Blanks/text amounts drop first: 999/pending never pollute totals.
 4) ERROR CHECKLIST:
 - #SPILL!: clear right/below D2; outside A:B, or it feeds itself.
 - Short total? Text amounts ("120") ignored; reformatting won't convert, Data > Text to Columns does. Dates in B count as numbers.
-- "Ana" vs "Ana " (trailing space) = two customers; case ignored.
+- "Ana" vs "Ana " = two customers; TRIM names first; case ignored.
 - Row 1001+ missed: raise all three 1000s together (equal heights) or #VALUE!.
 - #NAME?: needs Excel 365; older Excel lacks LET/FILTER/HSTACK/MAP."""
 
