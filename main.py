@@ -11,11 +11,12 @@ Result: Ana|150.5; Bo|60; Cy|20
 Blanks/text amounts drop first: 999/pending never pollute totals.
 3) WHEN: orders/payments exports needing totals you'd rebuild by hand weekly.
 4) ERROR CHECKLIST:
-- #SPILL!: clear right/below D2; outside A:B, or it feeds itself.
-- Short total? Text amounts ("120") ignored; reformatting won't convert, Data > Text to Columns does. Dates in B count as numbers.
-- "Ana" vs "Ana " = two customers; TRIM names first; case ignored.
-- Row 1001+ missed: raise all three 1000s together (equal heights) or #VALUE!.
-- #NAME?: needs Excel 365; older Excel lacks LET/FILTER/HSTACK/MAP."""
+- #SPILL!: clear right/below D2; outside A:B or self-feeds.
+- Short total? Text amounts ("120") ignored; reformat won't convert, Data>Text to Columns does. Dates in B count.
+- "Ana" vs "Ana "=two customers; TRIM first; case ignored.
+- Merged names drop: only top counts; unmerge+fill down.
+- Row 1001+ missed: raise all three 1000s together or #VALUE!.
+- #NAME?: needs 365; older Excel lacks LET/FILTER/HSTACK/MAP."""
 
 assert len(ENTRY_TEXT) <= 1000, f"entry too long: {len(ENTRY_TEXT)} characters"
 
